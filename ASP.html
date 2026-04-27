@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KD Student Leadership 2025–26</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --navy: #0f1f3d;
+  --navy-mid: #1a3360;
+  --gold: #c8902a;
+  --gold-light: #f0d898;
+  --gold-pale: #faf3e2;
+  --cream: #f9f7f3;
+  --white: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #6b7385;
+  --border: #e8e3d8;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', sans-serif;
+  --r: 14px;
+  --r-sm: 8px;
+}
+
+body { font-family: var(--font-body); background: var(--cream); color: var(--ink); }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem; height: 60px;
+}
+.nav-left { display: flex; align-items: center; gap: 14px; }
+.nav-seal {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--gold); display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--navy);
+}
+.nav-wordmark { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--white); letter-spacing: 0.01em; }
+.nav-wordmark small { font-family: var(--font-body); font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.5); display: block; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+.nav-links { display: flex; }
+.nav-links a {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-size: 13px; font-weight: 500; padding: 0 15px;
+  height: 60px; display: flex; align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: color .2s, border-color .2s; letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ── SECTIONS ── */
+section { display: none; }
+section.active { display: block; }
+
+/* ── ANNOUNCE BAR ── */
+.announce {
+  background: var(--gold); padding: 11px 2.5rem;
+  display: flex; align-items: center; gap: 12px;
+}
+.announce-pill {
+  background: var(--navy); color: var(--gold-light);
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+}
+.announce p { font-size: 13px; color: var(--navy); font-weight: 500; }
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 72px 2.5rem 0;
+  position: relative; overflow: hidden;
+}
+.hero-bg-circle {
+  position: absolute; border-radius: 50%; pointer-events: none;
+}
+.hero-bg-circle.c1 { width: 500px; height: 500px; top: -120px; right: -100px; background: radial-gradient(circle, rgba(200,144,42,0.13) 0%, transparent 68%); }
+.hero-bg-circle.c2 { width: 320px; height: 320px; bottom: 60px; left: -80px; background: radial-gradient(circle, rgba(200,144,42,0.08) 0%, transparent 68%); }
+
+.hero-inner { max-width: 1120px; margin: 0 auto; position: relative; z-index: 1; }
+
+.hero-top {
+  text-align: center; padding-bottom: 64px;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+}
+.hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700; color: var(--white);
+  line-height: 1.0; margin-bottom: 20px; letter-spacing: -0.01em;
+}
+.hero-headline em { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-size: 17px; color: rgba(255,255,255,0.55); font-weight: 300;
+  max-width: 520px; margin: 0 auto 48px; line-height: 1.7;
+}
+
+/* leader cards row */
+.leader-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 0; align-items: end;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.leader-card {
+  padding: 36px 32px 0; text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer; transition: background .2s;
+  position: relative;
+}
+.leader-card:last-child { border-right: none; }
+.leader-card:hover { background: rgba(255,255,255,0.03); }
+.leader-card.featured { background: rgba(200,144,42,0.07); }
+
+.leader-avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  margin: 0 auto 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 34px; font-weight: 700;
+  border: 2px solid rgba(200,144,42,0.4);
+}
+.av-siwon { background: linear-gradient(135deg, #1a3360, #2a4d8a); color: var(--gold-light); }
+.av-juju  { background: linear-gradient(135deg, #2d1a3d, #4a2d6e); color: #d4b8f0; }
+.av-akhil { background: linear-gradient(135deg, #0f3030, #1a5050); color: #8fdbd4; }
+
+.leader-name {
+  font-family: var(--font-display); font-size: 26px; font-weight: 700;
+  color: var(--white); margin-bottom: 6px; letter-spacing: 0.01em;
+}
+.leader-role-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px;
+}
+.tag-president { background: rgba(200,144,42,0.2); color: var(--gold-light); }
+.tag-bot { background: rgba(143,219,212,0.15); color: #8fdbd4; }
+.leader-year { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+.leader-tab-indicator {
+  height: 3px; border-radius: 2px 2px 0 0;
+  background: transparent; transition: background .2s;
+  margin: 0 -32px;
+}
+.leader-card:hover .leader-tab-indicator { background: rgba(200,144,42,0.3); }
+
+/* ── PAGE WRAPPER ── */
+.page { max-width: 1120px; margin: 0 auto; padding: 64px 2.5rem; }
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.title { font-family: var(--font-display); font-size: clamp(30px, 4vw, 48px); font-weight: 700; color: var(--navy); line-height: 1.1; margin-bottom: 14px; }
+.subtitle { font-size: 16px; color: var(--muted); max-width: 560px; line-height: 1.7; margin-bottom: 52px; }
+
+/* ── LEADER PROFILE (About) ── */
+.profiles { display: flex; flex-direction: column; gap: 64px; }
+.profile { display: grid; grid-template-columns: 260px 1fr; gap: 52px; align-items: start; }
+.profile:nth-child(even) { grid-template-columns: 1fr 260px; }
+.profile:nth-child(even) .profile-sidebar { order: 2; }
+.profile:nth-child(even) .profile-content { order: 1; }
+
+.profile-sidebar {
+  background: var(--navy); border-radius: 20px;
+  padding: 32px 24px; text-align: center;
+}
+.profile-avatar-lg {
+  width: 100px; height: 100px; border-radius: 50%; margin: 0 auto 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 42px; font-weight: 700;
+}
+.profile-name-lg { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.profile-role-lg { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 24px; }
+.pr-president { color: var(--gold); }
+.pr-bot { color: #8fdbd4; }
+.profile-facts { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: left; }
+.profile-fact { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.07); font-size: 13px; gap: 12px; }
+.profile-fact .pf-label { color: rgba(255,255,255,0.45); white-space: nowrap; }
+.profile-fact .pf-val { color: var(--white); font-weight: 500; text-align: right; }
+
+.profile-content {}
+.profile-divider {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 28px;
+}
+.profile-divider-line { flex: 1; height: 1px; background: var(--border); }
+.profile-divider-label { font-family: var(--font-display); font-size: 13px; color: var(--muted); font-style: italic; white-space: nowrap; }
+
+.profile-content p { font-size: 15px; line-height: 1.85; color: #333; margin-bottom: 18px; }
+.pullquote {
+  border-left: 3px solid var(--gold); padding: 6px 20px;
+  margin: 28px 0; font-family: var(--font-display);
+  font-size: 21px; font-weight: 600; color: var(--navy);
+  line-height: 1.4; font-style: italic;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chip {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 20px; padding: 6px 14px;
+  font-size: 13px; color: var(--ink); display: flex; align-items: center; gap: 6px;
+}
+
+/* ── PLATFORM ── */
+.platform-intro {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 52px;
+}
+.platform-owner {
+  background: var(--white); border-radius: var(--r);
+  border-top: 4px solid var(--gold); padding: 24px;
+  box-shadow: 0 2px 16px rgba(15,31,61,0.07);
+}
+.platform-owner h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.platform-owner .po-role { font-size: 12px; color: var(--muted); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; }
+.initiative { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.initiative:last-child { border-bottom: none; }
+.init-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.init-name { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.status { font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 12px; white-space: nowrap; flex-shrink: 0; }
+.s-done { background: #d1fae5; color: #065f46; }
+.s-prog { background: #fef3c7; color: #92400e; }
+.s-plan { background: #e0e7ff; color: #3730a3; }
+.bar { height: 5px; background: #ede9df; border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; background: var(--gold); }
+
+/* ── EVENTS ── */
+.events-grid { display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
+.event-card {
+  background: var(--white); border-radius: var(--r);
+  padding: 20px 22px; margin-bottom: 14px;
+  box-shadow: 0 2px 12px rgba(15,31,61,0.06);
+  display: flex; gap: 18px; align-items: flex-start;
+  transition: transform .15s;
+}
+.event-card:hover { transform: translateX(4px); }
+.ev-date {
+  background: var(--navy); border-radius: 10px;
+  width: 50px; flex-shrink: 0; text-align: center; padding: 8px 4px;
+}
+.ev-date .mo { font-size: 9px; font-weight: 600; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; }
+.ev-date .dy { font-size: 24px; font-weight: 700; color: var(--white); font-family: var(--font-display); line-height: 1.1; }
+.ev-body h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 3px; }
+.ev-body p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.ev-tag { display: inline-block; margin-top: 8px; font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 12px; letter-spacing: 0.06em; text-transform: uppercase; }
+.t-spirit  { background: #fef3c7; color: #92400e; }
+.t-meet   { background: #dbeafe; color: #1e40af; }
+.t-comm   { background: #d1fae5; color: #065f46; }
+.t-acad   { background: #ede9fe; color: #5b21b6; }
+
+.side-card { background: var(--white); border-radius: var(--r); padding: 22px; box-shadow: 0 2px 12px rgba(15,31,61,0.06); margin-bottom: 18px; }
+.side-card h4 { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--navy); padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
+.side-link { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--navy); cursor: pointer; transition: color .15s; text-decoration: none; }
+.side-link:hover { color: var(--gold); }
+.side-link:last-child { border-bottom: none; }
+.sl-ico { width: 22px; text-align: center; font-size: 14px; }
+
+/* ── RESOURCES ── */
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 52px; }
+.res-card {
+  background: var(--white); border-radius: var(--r); padding: 24px;
+  box-shadow: 0 2px 12px rgba(15,31,61,0.06);
+  border-bottom: 3px solid transparent;
+  cursor: pointer; transition: transform .15s, border-color .15s;
+}
+.res-card:hover { transform: translateY(-3px); border-bottom-color: var(--gold); }
+.res-icon { font-size: 26px; margin-bottom: 12px; }
+.res-card h3 { font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 5px; }
+.res-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+.faq-item { background: var(--white); border-radius: var(--r-sm); margin-bottom: 8px; overflow: hidden; box-shadow: 0 1px 8px rgba(15,31,61,0.05); }
+.faq-q { padding: 16px 20px; font-size: 14px; font-weight: 600; color: var(--navy); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background .15s; }
+.faq-q:hover { background: var(--gold-pale); }
+.faq-arrow { color: var(--gold); transition: transform .25s; font-style: normal; }
+.faq-q.open .faq-arrow { transform: rotate(180deg); }
+.faq-a { padding: 0 20px 16px; font-size: 13px; color: var(--muted); line-height: 1.7; display: none; }
+.faq-a.show { display: block; }
+
+/* ── CONTACT ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 360px; gap: 56px; align-items: start; }
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 11px 15px; border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); font-family: var(--font-body); font-size: 14px;
+  color: var(--ink); background: var(--white); transition: border-color .2s; outline: none;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+.form-group textarea { min-height: 130px; resize: vertical; }
+.anon-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; cursor: pointer; }
+.anon-row input { width: 16px; height: 16px; accent-color: var(--gold); cursor: pointer; }
+.anon-row span { font-size: 14px; color: var(--navy); font-weight: 500; }
+.submit-btn {
+  background: var(--navy); color: var(--white);
+  padding: 13px 28px; border-radius: var(--r-sm); border: none;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  cursor: pointer; width: 100%; transition: background .2s; letter-spacing: 0.02em;
+}
+.submit-btn:hover { background: #1a3360; }
+.success-box { display: none; background: #d1fae5; border-radius: 10px; padding: 16px 20px; font-size: 14px; color: #065f46; font-weight: 500; margin-top: 14px; text-align: center; }
+
+.contact-sidebar { background: var(--navy); border-radius: 20px; padding: 32px; }
+.contact-sidebar h3 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 24px; }
+.contact-person { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.contact-person:last-child { border-bottom: none; }
+.cp-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.cp-av { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.cp-name { font-size: 15px; font-weight: 600; color: var(--white); }
+.cp-role { font-size: 11px; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+.cp-detail { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.cp-detail strong { color: var(--gold); font-weight: 500; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); padding: 32px 2.5rem; text-align: center; }
+footer p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+footer strong { color: var(--gold); }
+
+/* ── GOLD RULE ── */
+.gold-rule { height: 3px; background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold-light) 50%, var(--gold) 80%, transparent); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.hero-top { animation: fadeUp .7s ease both; }
+.leader-row { animation: fadeUp .7s .2s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-seal">KD</div>
+    <div class="nav-wordmark">
+      Student Leadership
+      <small>Kent Denver School · 2025–26</small>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="active" onclick="show('home',this)">Home</a>
+    <a onclick="show('about',this)">Meet the Leaders</a>
+    <a onclick="show('platform',this)">Platform</a>
+    <a onclick="show('events',this)">Events</a>
+    <a onclick="show('contact',this)">Contact</a>
+  </div>
+</nav>
+
+<!-- ══════════ HOME ══════════ -->
+<section id="home" class="active">
+  <div class="announce">
+    <div class="announce-pill">📣 Upcoming</div>
+    <p>All-School Town Hall — Friday, May 2nd · 12:15 PM · Boettcher Commons. Bring your questions!</p>
+  </div>
+
+  <div class="hero">
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+    <div class="hero-inner">
+
+      <div class="hero-top">
+        <div class="hero-eyebrow">Kent Denver School · 2025–2026</div>
+        <h1 class="hero-headline">Your <em>Leadership</em><br>Team</h1>
+        <p class="hero-sub">Meet the three students representing KD's student body and the Board of Trustees this year — your voice in the room.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button style="background:var(--gold);color:var(--navy);padding:12px 26px;border-radius:8px;border:none;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;letter-spacing:0.02em;" onclick="show('platform',document.querySelector('.nav-links a:nth-child(3)'))">See Platform &amp; Initiatives</button>
+          <button style="background:transparent;color:var(--white);padding:12px 26px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.3);font-family:var(--font-body);font-size:14px;font-weight:500;cursor:pointer;" onclick="show('contact',document.querySelector('.nav-links a:nth-child(6)'))">Submit Feedback</button>
+        </div>
+      </div>
+
+      <!-- THREE LEADERS -->
+      <div class="leader-row">
+        <div class="leader-card" onclick="show('about',document.querySelector('.nav-links a:nth-child(2)'))">
+          <div class="leader-avatar av-siwon">S</div>
+          <div class="leader-name">Siwon</div>
+          <div><span class="leader-role-tag tag-president">⭐ All-School President</span></div>
+          <div class="leader-year">Senior · Class of 2026</div>
+          <div class="leader-tab-indicator"></div>
+        </div>
+        <div class="leader-card" onclick="show('about',document.querySelector('.nav-links a:nth-child(2)'))">
+          <div class="leader-avatar av-juju">J</div>
+          <div class="leader-name">Juju</div>
+          <div><span class="leader-role-tag tag-president">⭐ All-School President</span></div>
+          <div class="leader-year">Senior · Class of 2026</div>
+          <div class="leader-tab-indicator"></div>
+        </div>
+        <div class="leader-card" onclick="show('about',document.querySelector('.nav-links a:nth-child(2)'))">
+          <div class="leader-avatar av-akhil">A</div>
+          <div class="leader-name">Akhil</div>
+          <div><span class="leader-role-tag tag-bot">🏛 Board of Trustees Rep</span></div>
+          <div class="leader-year">Senior · Class of 2026</div>
+          <div class="leader-tab-indicator"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="gold-rule"></div>
+
+  <!-- HOME BODY -->
+  <div class="page">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;">
+
+      <!-- President's note -->
+      <div style="background:var(--white);border-radius:var(--r);padding:30px;box-shadow:0 2px 16px rgba(15,31,61,0.07);grid-row:span 2;">
+        <div class="label">May 2026</div>
+        <h2 style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--navy);margin-bottom:16px;">A Note from Your Leadership Team</h2>
+        <p style="font-size:15px;line-height:1.8;color:#444;margin-bottom:16px;">We're deep in the second semester and honestly — this school has surprised us in the best way. The extended lunch pilot finished with an 87% approval rating, and administration has agreed to make it permanent starting next year. That one took months of meetings, surveys, and a lot of pestering, and it was worth every minute.</p>
+        <p style="font-size:15px;line-height:1.8;color:#444;margin-bottom:16px;">Akhil has been incredibly busy on the Board side — attending monthly trustee meetings and bringing student data directly into conversations about facility planning and the new wellness curriculum. It's rare that a student gets that seat, and he's using it well.</p>
+        <p style="font-size:15px;line-height:1.8;color:#444;">Spirit Week is May 12–16. We designed it with you — every theme came from student votes. Come find us at the Town Hall on Friday if you want to talk about anything at all.</p>
+        <div style="margin-top:20px;font-family:var(--font-display);font-size:15px;color:var(--navy);font-weight:600;">— Siwon, Juju &amp; Akhil</div>
+      </div>
+
+      <!-- Recent win -->
+      <div style="background:var(--navy);border-radius:var(--r);padding:24px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">Recent Win 🎉</div>
+        <h3 style="font-size:17px;font-weight:600;color:var(--white);margin-bottom:8px;">Extended Lunch — Now Permanent</h3>
+        <p style="font-size:13px;color:rgba(255,255,255,0.6);line-height:1.6;">After a 4-week pilot and survey, administration officially approved a 45-minute lunch period starting 2026–27.</p>
+      </div>
+
+      <!-- Pinned -->
+      <div style="background:var(--gold-pale);border:1px solid #e8d9b0;border-radius:var(--r);padding:24px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;">📌 Pinned</div>
+        <h3 style="font-size:17px;font-weight:600;color:var(--navy);margin-bottom:8px;">Town Hall — This Friday!</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;">12:15 PM · Boettcher Commons. Open Q&amp;A with the full leadership team. All students welcome.</p>
+      </div>
+    </div>
+
+    <!-- Role explainer -->
+    <div class="label">Understanding the Roles</div>
+    <h2 class="title" style="margin-bottom:24px;">Two Positions, One Team</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div style="background:var(--white);border-radius:var(--r);padding:28px;border-left:4px solid var(--gold);box-shadow:0 2px 12px rgba(15,31,61,0.06);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;">All-School Presidents</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px;">Siwon &amp; Juju</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Elected by the full student body to represent student interests across all divisions. They lead Student Council, advocate with administration, organize school-wide events, and serve as the primary voice between students and faculty.</p>
+      </div>
+      <div style="background:var(--white);border-radius:var(--r);padding:28px;border-left:4px solid #8fdbd4;box-shadow:0 2px 12px rgba(15,31,61,0.06);">
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#3fa898;margin-bottom:10px;">Board of Trustees Representative</div>
+        <h3 style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px;">Akhil</h3>
+        <p style="font-size:14px;color:var(--muted);line-height:1.7;">Attends monthly Kent Denver Board of Trustees meetings as the official student representative. Brings student data, concerns, and perspectives directly to the school's governing board — including conversations about budget, facilities, and long-term school strategy.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section id="about">
+  <div class="page">
+    <div class="label">The People</div>
+    <h2 class="title">Meet Your Leadership Team</h2>
+    <p class="subtitle">Three seniors, two roles, one shared goal: making KD better for every student.</p>
+
+    <div class="profiles">
+
+      <!-- SIWON -->
+      <div class="profile">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-lg av-siwon">S</div>
+          <div class="profile-name-lg">Siwon</div>
+          <div class="profile-role-lg pr-president">All-School President</div>
+          <div class="profile-facts">
+            <div class="profile-fact"><span class="pf-label">Class</span><span class="pf-val">2026 · Senior</span></div>
+            <div class="profile-fact"><span class="pf-label">Sport</span><span class="pf-val">Varsity Soccer</span></div>
+            <div class="profile-fact"><span class="pf-label">Clubs</span><span class="pf-val">Debate, DECA</span></div>
+            <div class="profile-fact"><span class="pf-label">Focus</span><span class="pf-val">Student wellness</span></div>
+          </div>
+        </div>
+        <div class="profile-content">
+          <div class="profile-divider"><div class="profile-divider-line"></div><div class="profile-divider-label">All-School President</div><div class="profile-divider-line"></div></div>
+          <p>Siwon has been at Kent Denver since 9th grade and has spent much of that time quietly noticing the gaps — the students who didn't feel heard, the ideas that got good applause at assemblies and then disappeared. Running for president was his way of doing something about it.</p>
+          <div class="pullquote">"My job isn't to have all the answers. It's to make sure the right people are in the room."</div>
+          <p>Before this role, he served two years on Student Council as the Upper School rep, helped launch the peer tutoring network, and co-organized last year's diversity speaker series. He works closely with Juju to divide and conquer — she handles community and culture, he handles advocacy and administration.</p>
+          <div class="chips">
+            <div class="chip">⚽ Varsity Soccer, 4 years</div>
+            <div class="chip">🎙️ Debate team captain</div>
+            <div class="chip">📊 DECA state competitor</div>
+            <div class="chip">🌍 Korean-American, bilingual</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUJU -->
+      <div class="profile">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-lg av-juju">J</div>
+          <div class="profile-name-lg">Juju</div>
+          <div class="profile-role-lg pr-president">All-School President</div>
+          <div class="profile-facts">
+            <div class="profile-fact"><span class="pf-label">Class</span><span class="pf-val">2026 · Senior</span></div>
+            <div class="profile-fact"><span class="pf-label">Sport</span><span class="pf-val">Track &amp; Field</span></div>
+            <div class="profile-fact"><span class="pf-label">Clubs</span><span class="pf-val">Theatre, Equity Club</span></div>
+            <div class="profile-fact"><span class="pf-label">Focus</span><span class="pf-val">School culture</span></div>
+          </div>
+        </div>
+        <div class="profile-content">
+          <div class="profile-divider"><div class="profile-divider-line"></div><div class="profile-divider-label">All-School President</div><div class="profile-divider-line"></div></div>
+          <p>Juju is one of those people who makes a room feel bigger. She's been a presence in KD's arts and equity spaces since freshman year, and she brought that energy directly into student leadership. She believes school culture isn't an afterthought — it's the whole point.</p>
+          <div class="pullquote">"Every student deserves to walk through this school feeling like they belong here. That's not a slogan. That's the work."</div>
+          <p>As co-president alongside Siwon, Juju leads on Spirit Week, cultural programming, and the new peer mentorship initiative. She's also the one you'll see at admin meetings when the conversation turns to belonging and inclusion. She doesn't let those slide.</p>
+          <div class="chips">
+            <div class="chip">🏃 Track &amp; Field, 3 years</div>
+            <div class="chip">🎭 Lead in spring musical</div>
+            <div class="chip">✊ Equity Club co-founder</div>
+            <div class="chip">📝 Writes for the KD Clarion</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKHIL -->
+      <div class="profile">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-lg av-akhil">A</div>
+          <div class="profile-name-lg">Akhil</div>
+          <div class="profile-role-lg pr-bot">Board of Trustees Rep</div>
+          <div class="profile-facts">
+            <div class="profile-fact"><span class="pf-label">Class</span><span class="pf-val">2026 · Senior</span></div>
+            <div class="profile-fact"><span class="pf-label">Sport</span><span class="pf-val">Cross Country</span></div>
+            <div class="profile-fact"><span class="pf-label">Clubs</span><span class="pf-val">Model UN, Math Team</span></div>
+            <div class="profile-fact"><span class="pf-label">Focus</span><span class="pf-val">Governance &amp; strategy</span></div>
+          </div>
+        </div>
+        <div class="profile-content">
+          <div class="profile-divider"><div class="profile-divider-line"></div><div class="profile-divider-label">Board of Trustees Representative</div><div class="profile-divider-line"></div></div>
+          <p>Akhil's role is different from Siwon and Juju's — and that's the point. As Board of Trustees Representative, he sits in monthly board meetings alongside the adults who govern Kent Denver's long-term direction: budget, facilities, hiring strategy, and institutional values. He is the student voice in that room.</p>
+          <div class="pullquote">"Most students don't know what the Board of Trustees does. My job is to make sure the Board doesn't forget what students need."</div>
+          <p>This year, Akhil has brought student wellness survey data into facilities planning discussions, advocated for expanded financial aid outreach, and raised student concerns about the new grading policy directly with the board chair. His work is less visible than Spirit Week — but it shapes the school for years ahead.</p>
+          <div class="chips">
+            <div class="chip">🏃 Cross Country, 4 years</div>
+            <div class="chip">🌐 Model UN president</div>
+            <div class="chip">➕ Math Team, state qualifier</div>
+            <div class="chip">🎵 Classical pianist</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<!-- ══════════ PLATFORM ══════════ -->
+<section id="platform">
+  <div class="page">
+    <div class="label">What We're Working On</div>
+    <h2 class="title">Platform &amp; Initiatives</h2>
+    <p class="subtitle">Each leader owns a set of commitments. Here's where every initiative stands.</p>
+
+    <!-- Legend -->
+    <div style="display:flex;gap:10px;margin-bottom:36px;">
+      <span class="status s-done">Complete</span>
+      <span class="status s-prog">In Progress</span>
+      <span class="status s-plan">Planned</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;">
+
+      <!-- SIWON -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#1a3360,#2a4d8a);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--gold-light);flex-shrink:0;">S</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--navy);line-height:1.1;">Siwon</div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">All-School President · Advocacy</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Extended Lunch Period</span><span class="status s-done">Complete</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Counselor Walk-In Hours</span><span class="status s-done">Complete</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Student Voice in Curriculum</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Campus Quiet Study Spaces</span><span class="status s-plan">Planned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- JUJU -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#2d1a3d,#4a2d6e);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;font-weight:700;color:#d4b8f0;flex-shrink:0;">J</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--navy);line-height:1.1;">Juju</div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">All-School President · Culture</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Spirit Week Revamp</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Annual Cultural Showcase</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Affinity Space Upgrades</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Peer Mentorship Program</span><span class="status s-plan">Planned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AKHIL -->
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;">
+          <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0f3030,#1a5050);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:17px;font-weight:700;color:#8fdbd4;flex-shrink:0;">A</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--navy);line-height:1.1;">Akhil</div>
+            <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:500;">Board of Trustees Rep</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Student Wellness Data to Board</span><span class="status s-done">Complete</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Financial Aid Outreach Expansion</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Grading Policy Student Input</span><span class="status s-prog">In Progress</span>
+          </div>
+          <div style="background:var(--white);border-radius:var(--r-sm);padding:14px 16px;box-shadow:0 1px 8px rgba(15,31,61,0.06);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <span style="font-size:14px;font-weight:500;color:var(--ink);">Facilities Feedback Report</span><span class="status s-plan">Planned</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<!-- ══════════ EVENTS ══════════ -->
+<section id="events">
+  <div class="page">
+    <div class="label">Calendar</div>
+    <h2 class="title">Events &amp; Announcements</h2>
+    <p class="subtitle">Upcoming events the leadership team is involved in or helping coordinate.</p>
+
+    <div class="events-grid">
+      <div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">May</div><div class="dy">2</div></div>
+          <div class="ev-body">
+            <h3>All-School Town Hall</h3>
+            <p>12:15 PM · Boettcher Commons. Open Q&amp;A with Siwon, Juju &amp; Akhil. Bring your questions — all students welcome.</p>
+            <span class="ev-tag t-meet">Meeting</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">May</div><div class="dy">12</div></div>
+          <div class="ev-body">
+            <h3>Spirit Week — Decades Day</h3>
+            <p>Dress as your favorite decade! Juju's Spirit Week revamp kicks off — five days of themed events and house competitions.</p>
+            <span class="ev-tag t-spirit">Spirit</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">May</div><div class="dy">16</div></div>
+          <div class="ev-body">
+            <h3>Spring Pep Rally</h3>
+            <p>2:30 PM · Athletic Center. Closing Spirit Week with performances, house results, and a few surprises.</p>
+            <span class="ev-tag t-spirit">Spirit</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">May</div><div class="dy">20</div></div>
+          <div class="ev-body">
+            <h3>Board of Trustees Monthly Meeting</h3>
+            <p>Akhil attends as student rep. Post-meeting summary shared with student body by May 23rd.</p>
+            <span class="ev-tag t-meet">Governance</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">May</div><div class="dy">22</div></div>
+          <div class="ev-body">
+            <h3>Campus Cleanup &amp; Sustainability Day</h3>
+            <p>8 AM – 12 PM. Gloves and supplies provided. Counts toward service hours. Siwon's sustainability initiative in action.</p>
+            <span class="ev-tag t-comm">Community</span>
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="ev-date"><div class="mo">Jun</div><div class="dy">3</div></div>
+          <div class="ev-body">
+            <h3>End-of-Year Assembly</h3>
+            <p>Final all-school assembly of 2025–26. Recognitions, farewell from leadership team, preview of next year.</p>
+            <span class="ev-tag t-acad">All-School</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-card">
+          <h4>Quick Links</h4>
+          <a class="side-link"><span class="sl-ico">📅</span>KD School Calendar</a>
+          <a class="side-link"><span class="sl-ico">📣</span>Student Council Updates</a>
+          <a class="side-link"><span class="sl-ico">🏛️</span>Board of Trustees Info</a>
+          <a class="side-link"><span class="sl-ico">🎭</span>Arts &amp; Performances</a>
+          <a class="side-link"><span class="sl-ico">🏆</span>Athletics Schedule</a>
+        </div>
+        <div class="side-card">
+          <h4>Suggest an Event</h4>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;">Have an idea? Student-driven events are always the best ones.</p>
+          <button style="background:var(--navy);color:var(--white);padding:10px 20px;border-radius:var(--r-sm);border:none;font-family:var(--font-body);font-size:13px;font-weight:600;cursor:pointer;width:100%;" onclick="show('contact',document.querySelector('.nav-links a:nth-child(6)'))">Send a Suggestion →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<!-- ══════════ RESOURCES ══════════ -->
+<section id="resources">
+  <div class="page">
+    <div class="label">Student Hub</div>
+    <h2 class="title">Resources</h2>
+    <p class="subtitle">Everything you might need at KD, curated by your leadership team.</p>
+
+    <div class="res-grid">
+      <div class="res-card"><div class="res-icon">📚</div><h3>Academic Support</h3><p>Tutoring center, writing lab, peer help &amp; office hours.</p></div>
+      <div class="res-card"><div class="res-icon">🧠</div><h3>Mental Health &amp; Wellness</h3><p>Counseling office &amp; drop-in hours — Tues/Thurs, no appointment needed.</p></div>
+      <div class="res-card"><div class="res-icon">🎓</div><h3>College Prep</h3><p>Naviance, counseling team, SAT/ACT prep &amp; essay resources.</p></div>
+      <div class="res-card"><div class="res-icon">🏃</div><h3>Athletics &amp; Clubs</h3><p>30+ clubs &amp; 18 sports — how to join and season schedules.</p></div>
+      <div class="res-card"><div class="res-icon">🗓️</div><h3>School Calendar</h3><p>Academic calendar, exam schedules, holidays &amp; events.</p></div>
+      <div class="res-card"><div class="res-icon">📋</div><h3>Student Handbook</h3><p>Policies, expectations, dress code &amp; your rights as a KD student.</p></div>
+      <div class="res-card"><div class="res-icon">🏛️</div><h3>Board of Trustees</h3><p>What the Board does and how to send concerns to Akhil for the next meeting.</p></div>
+      <div class="res-card"><div class="res-icon">🙋</div><h3>Who Do I Talk To?</h3><p>Quick-reference guide — the right contact for every situation.</p></div>
+    </div>
+
+    <div class="label">FAQ</div>
+    <h2 class="title" style="font-size:30px;margin-bottom:24px;">Common Questions</h2>
+
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">What's the difference between the All-School Presidents and the Board of Trustees Rep? <em class="faq-arrow">▾</em></div><div class="faq-a">Siwon and Juju are elected by students to lead Student Council, work with administration, and run school-wide programs. Akhil attends the official Board of Trustees meetings — the group that governs KD's long-term direction — as the student voice in the room. Different access, same goal.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">How do I report a concern to student leadership? <em class="faq-arrow">▾</em></div><div class="faq-a">Use the anonymous feedback form on the Contact page — no login, no name required. You can also email any of the three leaders directly or attend a Town Hall. All concerns are reviewed every Friday.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Can I send something to the Board of Trustees through Akhil? <em class="faq-arrow">▾</em></div><div class="faq-a">Yes. Akhil actively collects student concerns to bring to monthly board meetings. Use the Contact form and select "Board of Trustees" as the category, or reach him directly at the email listed on the Contact page.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">When is the next Town Hall? <em class="faq-arrow">▾</em></div><div class="faq-a">Friday, May 2nd at 12:15 PM in Boettcher Commons. All three leaders will be there. Town Halls are held roughly every 6 weeks.</div></div>
+    <div class="faq-item"><div class="faq-q" onclick="faq(this)">Is the feedback form actually anonymous? <em class="faq-arrow">▾</em></div><div class="faq-a">Yes. The anonymous option collects no name, email, or identifying information — only your message. Siwon, Juju, and Akhil each read submissions personally.</div></div>
+  </div>
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section id="contact">
+  <div class="page">
+    <div class="label">Get in Touch</div>
+    <h2 class="title">Contact &amp; Feedback</h2>
+    <p class="subtitle">Reach the whole team or a specific leader. Anonymous is always fine — your message matters more than your name.</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="form-group">
+          <label>Who should receive this?</label>
+          <select>
+            <option>All Three Leaders</option>
+            <option>Siwon (All-School President)</option>
+            <option>Juju (All-School President)</option>
+            <option>Akhil (Board of Trustees Rep)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select>
+            <option>General Feedback</option>
+            <option>Initiative Idea</option>
+            <option>Event Suggestion</option>
+            <option>Issue or Concern</option>
+            <option>Board of Trustees — Raise with Akhil</option>
+            <option>Question for the Team</option>
+          </select>
+        </div>
+
+        <label class="anon-row">
+          <input type="checkbox" id="anon" onchange="toggleAnon()">
+          <span>Submit anonymously (name &amp; email not required)</span>
+        </label>
+
+        <div id="id-fields">
+          <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+          <div class="form-group"><label>Email <span style="font-weight:400;color:var(--muted);text-transform:none;">(optional)</span></label><input type="email" placeholder="you@kentdenver.org"></div>
+        </div>
+
+        <div class="form-group"><label>Your Message</label><textarea placeholder="Ideas, concerns, questions — anything goes. We read all of it."></textarea></div>
+        <button class="submit-btn" onclick="submitForm()">Send Message →</button>
+        <div class="success-box" id="success">✓ Received! The team reviews submissions every Friday. Thank you.</div>
+        <p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6;">Submissions reviewed every Friday. If you included your email, expect a reply within 7 days.</p>
+      </div>
+
+      <div class="contact-sidebar">
+        <h3>Reach Us Directly</h3>
+
+        <div class="contact-person">
+          <div class="cp-top">
+            <div class="cp-av av-siwon">S</div>
+            <div><div class="cp-name">Siwon</div><div class="cp-role">All-School President</div></div>
+          </div>
+          <div class="cp-detail"><strong>Email:</strong> siwon26@kentdenver.org<br><strong>Office Hours:</strong> Mon &amp; Wed, 3:30–4:30 PM · Room B-14<br><strong>Find me:</strong> Boettcher Commons at lunch</div>
+        </div>
+
+        <div class="contact-person">
+          <div class="cp-top">
+            <div class="cp-av av-juju">J</div>
+            <div><div class="cp-name">Juju</div><div class="cp-role">All-School President</div></div>
+          </div>
+          <div class="cp-detail"><strong>Email:</strong> juju26@kentdenver.org<br><strong>Office Hours:</strong> Tues &amp; Thurs, 3:30–4:30 PM · Room B-14<br><strong>Find me:</strong> Theatre hallway or Equity Club (Fri lunch)</div>
+        </div>
+
+        <div class="contact-person">
+          <div class="cp-top">
+            <div class="cp-av av-akhil">A</div>
+            <div><div class="cp-name">Akhil</div><div class="cp-role">Board of Trustees Rep</div></div>
+          </div>
+          <div class="cp-detail"><strong>Email:</strong> akhil26@kentdenver.org<br><strong>Board Meetings:</strong> 3rd Tuesday monthly — post-meeting summary published within 3 days<br><strong>Find me:</strong> Library or Model UN room</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <p>Kent Denver School Student Leadership · <strong>Siwon &amp; Juju</strong> — All-School Presidents · <strong>Akhil</strong> — Board of Trustees Rep · Class of 2026</p>
+  </footer>
+</section>
+
+<script>
+function show(id, linkEl) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function faq(el) {
+  const open = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('show'); });
+  if (!open) { el.classList.add('open'); el.nextElementSibling.classList.add('show'); }
+}
+function toggleAnon() {
+  document.getElementById('id-fields').style.display = document.getElementById('anon').checked ? 'none' : 'block';
+}
+function submitForm() {
+  const s = document.getElementById('success');
+  s.style.display = 'block';
+  setTimeout(() => s.style.display = 'none', 5000);
+}
+</script>
+</body>
+</html>
